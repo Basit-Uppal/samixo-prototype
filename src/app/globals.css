@@ -1,0 +1,189 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* WyzerLens design system — CSS variables */
+:root {
+  --color-background: #f5f4f1;
+  --color-surface: #ffffff;
+  --color-sidebar: #0f172a;
+  --color-sidebar-text: #94a3b8;
+  --color-sidebar-active: #ffffff;
+  --color-primary: #1d4ed8;
+  --color-secondary: #0d9488;
+  --color-warning: #d97706;
+  --color-danger: #dc2626;
+  --color-success: #16a34a;
+  --color-border: #e2e0db;
+  --color-muted: #6b7280;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-gray-900 font-sans antialiased;
+  }
+}
+
+/* Input focus ring: 2px primary blue (design system) */
+input:focus,
+button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Button loading spinner (design system) */
+@keyframes wyzer-spin {
+  to { transform: rotate(360deg); }
+}
+.btn-loading-spinner {
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: wyzer-spin 0.6s linear infinite;
+}
+
+/* Page entrance: 150ms fade-in + 8px slide-up (design system) */
+@keyframes wyzer-page-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.wyzer-page-enter {
+  animation: wyzer-page-in 150ms ease-out forwards;
+}
+
+@keyframes wyzer-toast-in {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Document detail: PDF row highlight */
+@keyframes wyzer-pdf-highlight-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.wyzer-pdf-row-highlight {
+  animation: wyzer-pdf-highlight-in 150ms ease-out forwards;
+}
+
+/* Flagged row pulse on status icon */
+@keyframes wyzer-flag-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+.wyzer-flag-pulse {
+  animation: wyzer-flag-pulse 2s ease-in-out infinite;
+}
+
+/* Document upload modal: scale-in + fade */
+@keyframes wyzer-modal-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+@keyframes wyzer-modal-out {
+  from {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.95);
+  }
+}
+.wyzer-modal-enter {
+  animation: wyzer-modal-in 180ms ease-out forwards;
+}
+.wyzer-modal-exit {
+  animation: wyzer-modal-out 150ms ease-in forwards;
+}
+
+/* Bounce for upload icon on drag-over */
+@keyframes wyzer-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+.wyzer-upload-bounce {
+  animation: wyzer-bounce 0.5s ease-in-out infinite;
+}
+
+/* Elements visible only when printing (hidden on screen) */
+.wyzer-print-only {
+  display: none !important;
+}
+
+/* Family Office: print / PDF export — hide chrome, show content */
+@media print {
+  .wyzer-print-hide {
+    display: none !important;
+  }
+  .wyzer-print-only {
+    display: block !important;
+  }
+  .wyzer-print-content {
+    font-family: "IBM Plex Sans", system-ui, sans-serif;
+  }
+  .wyzer-print-content h1,
+  .wyzer-print-content h2,
+  .wyzer-print-content h3 {
+    font-family: "Fraunces", "Playfair Display", serif;
+  }
+  .wyzer-print-header {
+    position: static;
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid #e2e0db;
+    font-size: 11px;
+    color: #6b7280;
+  }
+  .wyzer-print-section-break {
+    page-break-before: always;
+  }
+  /* Trust resolution: print only the resolution content */
+  body.wyzer-print-resolution-only * {
+    visibility: hidden !important;
+  }
+  body.wyzer-print-resolution-only #resolution-print-content,
+  body.wyzer-print-resolution-only #resolution-print-content * {
+    visibility: visible !important;
+  }
+  body.wyzer-print-resolution-only #resolution-print-content {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    background: white !important;
+  }
+
+  /* Consolidated Wealth Statement: report-style print */
+  .wealth-statement-content {
+    font-family: "IBM Plex Sans", system-ui, sans-serif;
+    font-size: 10pt;
+  }
+  .wealth-statement-content h1,
+  .wealth-statement-content h2,
+  .wealth-statement-content h3 {
+    font-family: "Fraunces", "Playfair Display", serif;
+  }
+  .wealth-statement-content .wyzer-print-section-break {
+    page-break-before: always;
+  }
+}
